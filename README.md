@@ -21,7 +21,10 @@
 
 [![3D GitHub contributions: taller columns show more contributions visible on a day](./profile/activity-3d.svg)](https://saumayd.github.io/Saumayd/?panel=status)
 
-![GitHub activity: stars, commits, pull requests, and issues](./profile/activity.svg) ![Most-used languages by code volume in public repositories](./profile/languages.svg)
+<p>
+  <img width="396" alt="GitHub activity: stars, commits, pull requests, issues and repositories contributed to" src="./profile/status-activity.svg">
+  <img width="396" alt="Most-used languages by code volume in public repositories" src="./profile/status-languages.svg">
+</p>
 
 ## Activity
 

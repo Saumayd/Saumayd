@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="264" viewBox="0 0 420 264" role="img" aria-labelledby="title description">
+<title id="title">GitHub Activity</title><desc id="description">Stars earned: 36; Commits (past year): 147; Pull requests: 12; Issues opened: 0; Repos contributed to (past year): 0</desc>
+<defs><linearGradient id="fill" x2="1" y2="1"><stop stop-color="#07142e"/><stop offset="1" stop-color="#132a62"/></linearGradient></defs>
+<style>
+        text{font-family:Arial,Helvetica,sans-serif;fill:#eaf5ff}
+        .eyebrow{font:700 10px Consolas,'Courier New',monospace;letter-spacing:1.8px;fill:#84ddff}
+        .heading{font-size:27px;font-weight:800;letter-spacing:-.6px}
+        .label{font-size:13px;font-weight:600}
+        .number{font-size:14px;font-weight:700;fill:#e9f9ff;font-variant-numeric:tabular-nums}
+        .muted{font-size:10px;fill:#9eb7db}
+        .footer{font:700 10px Consolas,'Courier New',monospace;letter-spacing:.55px;fill:#adc8ec}
+        </style>
+<path d="M.5.5H419.5V246L401 263.5H.5Z" fill="url(#fill)" stroke="#315b97"/>
+<path d="M1 1h5v67H1z" fill="#73e3ff"/><path d="M367 1h53v57z" fill="#2d68d1" opacity=".25"/>
+<path d="M397 1h14l-19 22h-14z" fill="#6bcbff" opacity=".3"/>
+<text x="23" y="25" class="eyebrow" text-anchor="start">STATUS / 01</text>
+<text x="22" y="57" class="heading" text-anchor="start">GitHub Activity</text>
+<path d="M22 71H398" stroke="#386198" opacity=".62"/>
+<path d="M24 88l4 4-4 4-4-4z" fill="#78ddff" opacity="0.95"/>
+<text x="38" y="96" class="label" text-anchor="start">Stars earned</text>
+<text x="396" y="96" class="number" text-anchor="end">36</text>
+<path d="M38 105H396" stroke="#31558e" opacity=".44"/>
+<path d="M24 116l4 4-4 4-4-4z" fill="#78ddff" opacity="0.95"/>
+<text x="38" y="124" class="label" text-anchor="start">Commits</text>
+<text x="396" y="124" class="number" text-anchor="end">147</text>
+<text x="306" y="124" class="muted" text-anchor="end">past year</text>
+<path d="M38 133H396" stroke="#31558e" opacity=".44"/>
+<path d="M24 144l4 4-4 4-4-4z" fill="#78ddff" opacity="0.95"/>
+<text x="38" y="152" class="label" text-anchor="start">Pull requests</text>
+<text x="396" y="152" class="number" text-anchor="end">12</text>
+<path d="M38 161H396" stroke="#31558e" opacity=".44"/>
+<path d="M24 172l4 4-4 4-4-4z" fill="#78ddff" opacity="0.57"/>
+<text x="38" y="180" class="label" text-anchor="start">Issues opened</text>
+<text x="396" y="180" class="number" text-anchor="end">0</text>
+<path d="M38 189H396" stroke="#31558e" opacity=".44"/>
+<path d="M24 200l4 4-4 4-4-4z" fill="#78ddff" opacity="0.57"/>
+<text x="38" y="208" class="label" text-anchor="start">Repos contributed to</text>
+<text x="396" y="208" class="number" text-anchor="end">0</text>
+<text x="306" y="208" class="muted" text-anchor="end">past year</text>
+<path d="M22 229H398" stroke="#386198" opacity=".6"/>
+<text x="22" y="247" class="footer" text-anchor="start">PUBLIC GITHUB STATS</text>
+</svg>
