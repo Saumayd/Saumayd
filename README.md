@@ -11,11 +11,19 @@
 
 ## Projects
 
-| Mission | Details |
-| :--- | :--- |
-| **01 / [Persona 2 PSP Recomp](https://github.com/Saumayd/Persona2-PSP-Recomp)** | Native ports of the PSP versions of Innocent Sin and Eternal Punishment via static recompilation. [Downloads](https://github.com/Saumayd/Persona2-PSP-Recomp/releases) |
-| **02 / [Aigis Companion](https://github.com/Saumayd/Aigis-Companion)** | An offline Persona 3-inspired Windows desktop pet and focus timer. [Downloads](https://github.com/Saumayd/Aigis-Companion/releases) |
-| **03 / [Travety](https://github.com/Saumayd/Travety)** | A Delhi NCR group outing and metro commute planner with an interactive network map. |
+I work on game preservation, desktop tools, and web apps. Start with Persona 2 if you want to see the systems work.
+
+### Featured: Persona 2 PSP Recomp
+
+[Innocent Sin and Eternal Punishment](https://github.com/Saumayd/Persona2-PSP-Recomp) run natively from player-owned PSP dumps using the Yakumo recompilation framework. One technical highlight: the game simulation can stay at **30 Hz** while the display rate changes.
+
+[Downloads and release notes](https://github.com/Saumayd/Persona2-PSP-Recomp/releases) · [Setup and compatibility](https://github.com/Saumayd/Persona2-PSP-Recomp#readme) · [Report an issue](https://github.com/Saumayd/Persona2-PSP-Recomp/issues)
+
+### More work
+
+- **[Aigis Companion](https://github.com/Saumayd/Aigis-Companion)**: An offline Windows desktop pet with a focus timer and reduced-motion controls. [Download for Windows](https://github.com/Saumayd/Aigis-Companion/releases)
+- **[Minecraft Crash Analyser](https://github.com/Saumayd/Minecraft-Crash-Analyser)**: A Python CLI that turns a crash report or `latest.log` into a likely diagnosis and next steps.
+- **[Travety](https://github.com/Saumayd/Travety)**: A group outing and commute planner for Delhi NCR, built around an interactive Metro map.
 
 ## Status
 
