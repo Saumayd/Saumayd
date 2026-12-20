@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06132d">
 <title>Dark Hour / Profile Menu</title>
-<link rel="stylesheet" href="screen.css">
-<script src="menu.js" defer></script>
+<link rel="stylesheet" href="screen.css?v=wallpaper">
+<script src="menu.js?v=wallpaper" defer></script>
 </head>
 <body>
 <a class="skip" href="#interface">Skip to menu</a>
@@ -16,14 +16,15 @@
   <div class="screen">
     <img class="backdrop" src="dark-hour-cover.svg" alt="" width="1100" height="400">
     <video id="scene-video" muted playsinline preload="none" aria-label="Persona 3 Reload background scene" hidden></video>
-    <div id="workshop-player" hidden></div>
+
     <div class="scene-tag" id="scene-tag">02 / SUBMERGED</div>
-    <button type="button" class="motion" id="motion" aria-controls="scene-video" hidden>Pause</button>
+
     <p class="media-note" id="media-note" role="status" hidden></p>
   </div>
+  <div class="hud" aria-label="Local clock"><time id="local-time">00:00</time><span><b id="local-day">DARK HOUR</b><b>LOCAL TIME</b></span><i aria-hidden="true"></i></div>
   <div class="menu">
-    <div class="clockline"><span>00:00</span><i></i><span>EXTRA HOUR</span></div>
-    <h1>DARK<br>HOUR<span>.</span></h1>
+    <div class="clockline"><span>EXTRA HOUR</span><i></i><span>SCENE SELECT</span></div>
+    <h1>DARK <br>HOUR<span>.</span></h1>
     <p class="deck-label">SELECT SCENE</p>
     <div class="scene-controls" role="group" aria-label="Scene selection">
       <button type="button" class="scene" data-scene="dive" aria-pressed="false"><small>01</small><b>DIVE</b><span aria-hidden="true">↘</span></button>
@@ -31,6 +32,13 @@
       <button type="button" class="scene" data-scene="workshop" aria-pressed="false"><small>03</small><b>AFTER SCHOOL</b><span aria-hidden="true">▶</span></button>
     </div>
     <p id="scene-credit" class="credit">Official motion from <a href="https://p3re.jp/en/">ATLUS</a>.</p>
+  </div>
+  <div class="scene-tools" role="group" aria-label="Wallpaper controls">
+    <button type="button" class="motion" id="motion" aria-controls="scene-video">Play</button>
+    <button type="button" class="motion" id="sound" aria-controls="scene-video" hidden>Unmute</button>
+    <button type="button" class="motion" id="fit" aria-pressed="false">Fit video</button>
+    <button type="button" class="motion" id="view" aria-pressed="false">Hide menu</button>
+    <button type="button" class="motion" id="fullscreen" hidden>Full screen</button>
   </div>
 </section>
 <section class="terminal" aria-label="Profile directory">
@@ -53,6 +61,6 @@
   </div>
 </section>
 </main>
-<footer><span>UNOFFICIAL FAN INTERFACE</span><span><a href="https://p3re.jp/en/resources/img/top/fv_movie1_bef3ec38c6b4ba869207fc85cf95bc78.mp4">ATLUS: Dive</a> · <a href="https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4">ATLUS: Submerged</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3380824007">After School: Workshop</a></span></footer>
+<footer><span>UNOFFICIAL FAN INTERFACE · <a href="https://github.com/Yujonpradhananga/Persona-Quickshell">Quickshell design reference</a></span><span><a href="https://p3re.jp/en/resources/img/top/fv_movie1_bef3ec38c6b4ba869207fc85cf95bc78.mp4">ATLUS: Dive</a> · <a href="https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4">ATLUS: Submerged</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3380824007">After School: Workshop</a></span></footer>
 </body>
 </html>

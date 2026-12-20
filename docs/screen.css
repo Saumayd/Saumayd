@@ -7,3 +7,50 @@
 .terminal{margin:20px 0 0;border:1px solid var(--line);background:#07142c}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);gap:2px}.tabs button{background:#0b1e44;border:0;padding:15px 8px;text-align:left;font-weight:900;font-style:italic;font-size:clamp(12px,2vw,18px);color:#cbdffb;cursor:pointer}.tabs button span{font:700 11px/1 Consolas,monospace;color:#79b4ef;margin-right:6px}.tabs button:hover{background:#13346e}.tabs button[aria-pressed=true]{background:#1353c1;color:white;box-shadow:inset 0 -4px var(--cyan)}.tabs button[aria-pressed=true] span{color:#cefbff}.panel{padding:16px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.project-grid a{display:grid;gap:8px;border-left:2px solid var(--cyan);background:#0c2045;padding:13px 12px;text-decoration:none}.project-grid a:hover{background:#183a74}.project-grid small{font:700 10px/1 Consolas,monospace;color:var(--cyan);letter-spacing:.09em}.project-grid strong{font-size:clamp(15px,2vw,21px)}.project-grid a span{color:var(--soft);font-size:13px;line-height:1.4}.stats{display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px}.stats img{height:auto;max-width:100%}.plain{display:inline-block;padding:7px;color:var(--cyan)}footer{flex-wrap:wrap}
 @media(max-width:720px){.stage{grid-template-columns:1fr}.screen{min-height:0;aspect-ratio:16/9}.screen .backdrop{object-position:100% center}.menu{padding:24px}.menu h1{font-size:clamp(52px,13vw,83px)}.menu h1 br{display:inline}.menu h1{word-spacing:.1em}.project-grid{grid-template-columns:1fr}.tabs button{text-align:center}.bar{font-size:10px}.bar span{text-align:right}.screen .scene-tag{top:10px;left:10px}.motion{bottom:9px;left:9px}}
 @media(max-width:460px){.menu h1 br{display:inline}.bar{letter-spacing:.05em}.clockline,.deck-label{font-size:11px}.panel{padding:12px}}
+
+/* Full-page scene stage; the profile directory follows below it. */
+body{max-width:none;padding:0}
+.bar{position:absolute;inset:0 0 auto;z-index:5;padding:0 clamp(16px,4vw,70px);background:linear-gradient(180deg,#02071deb,transparent);color:#e3f2ff}
+.stage{grid-template-columns:1fr;align-items:center;min-height:100svh;border:0;padding:64px clamp(20px,6vw,96px) 84px;overflow:hidden}
+.screen{position:absolute;inset:0;aspect-ratio:auto}
+.screen:after{box-shadow:none;background:linear-gradient(270deg,#040b1cc7 0%,#06102b46 32%,transparent 70%),linear-gradient(0deg,#02091bd9,transparent 26%)}
+.backdrop,.stage video{object-fit:cover;object-position:center;background:#050d30}
+.stage.is-fit video{object-fit:contain}
+.stage .scene-tag{z-index:4;top:68px;left:clamp(16px,4vw,70px)}
+.stage .menu{justify-self:end;width:min(100%,380px);padding:25px clamp(18px,3vw,38px);z-index:3;background:linear-gradient(120deg,#071b42d9,#06142ffa);border-left:2px solid #61d8ff;box-shadow:0 12px 56px #02061e75}
+.stage .menu h1{font-size:clamp(54px,6.9vw,104px)}
+.stage.is-wallpaper .menu{display:none}.stage.is-wallpaper .screen:after{background:linear-gradient(0deg,#02091bb8,transparent 16%)}
+.scene-tools{position:absolute;bottom:18px;left:clamp(16px,4vw,70px);right:clamp(16px,4vw,70px);display:flex;flex-wrap:wrap;gap:8px;z-index:4}
+.scene-tools .motion{position:static;min-height:40px;border-color:#7bb3ed;padding:7px 12px}
+.scene-tools .motion:hover{background:#174585}
+.stage .media-note{bottom:60px;left:clamp(16px,4vw,70px);right:auto;max-width:calc(100% - 34px)}
+.terminal,footer{max-width:1380px;margin-inline:auto}
+footer{padding-inline:clamp(14px,4vw,65px)}
+.terminal{margin-inline:clamp(14px,4vw,65px)}
+@media(max-width:720px){
+ .stage{align-items:end;padding:105px 15px 76px}
+ .stage .menu{justify-self:stretch;width:auto;padding:18px 20px}
+ .stage .menu h1{font-size:clamp(50px,12vw,74px)}
+ .stage .menu h1 br{display:none}
+ .stage .menu h1 span::before{content:none}
+ .stage .menu h1{white-space:normal}
+ .stage .scene{min-height:39px}
+ .stage .screen:after{background:linear-gradient(0deg,#04132ad9,transparent 83%)}
+ .stage .scene-tag{top:57px}
+ .stage .media-note{bottom:105px}
+ .scene-tools{bottom:12px;gap:5px}
+ .scene-tools .motion{padding:6px 9px;font-size:13px}
+}
+@media(max-width:340px){.stage{padding-bottom:100px}.stage .menu h1{font-size:42px}}
+
+/* Original web HUD, inspired by Quickshell's clock and angled overlays. */
+.hud{position:absolute;right:clamp(15px,4vw,65px);top:60px;display:flex;align-items:center;gap:13px;z-index:4;background:#071332ec;border-right:4px solid var(--cyan);padding:6px 14px;color:#f4fcff;pointer-events:none}
+.hud time{font:900 clamp(23px,3.8vw,50px)/1 'Arial Black',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.07em}
+.hud span{display:grid;gap:3px;font:700 10px/1.1 Consolas,monospace;letter-spacing:.09em;color:var(--cyan)}
+.hud i{width:17px;height:17px;border-radius:50%;background:linear-gradient(90deg,#fff176 50%,#0d2a62 50%);border:1px solid #fff176}
+.stage.is-wallpaper .hud{display:none}
+.stage .menu{transform:skewX(-3deg);border-left:4px solid var(--cyan)}
+.stage .menu > *{transform:skewX(3deg)}
+@media(max-width:720px){.hud{top:49px}.hud i{width:12px;height:12px}.hud span{font-size:8px}.stage .menu,.stage .menu > *{transform:none}}
+
+.stage.is-after-school .screen .backdrop,.stage.is-after-school video{object-position:49% center}

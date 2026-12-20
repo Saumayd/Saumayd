@@ -2,7 +2,7 @@
 
 [![Enter Dark Hour: open the interactive scene menu](./profile/menu-enter.svg)](https://saumayd.github.io/Saumayd/)
 
-[01 Projects](#projects) · [02 Status](#status) · [03 Activity](#activity)
+[01 Projects](#projects) · [02 Status](#status) · [03 Activity](#activity) · [After School wallpaper](https://saumayd.github.io/Saumayd/?scene=after-school&view=wallpaper)
 
 ## Projects
 
