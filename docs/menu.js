@@ -17,7 +17,8 @@ const stage = document.querySelector('.stage');
 const mainVideo = document.getElementById('scene-video');
 const submergedVideo = document.getElementById('submerged-video');
 const motion = document.getElementById('motion');
-const sound = document.getElementById('sound');
+const music = document.getElementById('music');
+const soundtrack = document.getElementById('soundtrack');
 const fit = document.getElementById('fit');
 const view = document.getElementById('view');
 const fullscreen = document.getElementById('fullscreen');
@@ -33,9 +34,8 @@ function note(text) {
   message.hidden = !text;
 }
 function updateControls() {
-  motion.textContent = video.paused ? 'Play' : 'Pause';
+  motion.textContent = video.paused ? 'Play video' : 'Pause video';
   motion.setAttribute('aria-controls', video.id);
-  sound.textContent = video.muted ? 'Unmute' : 'Mute';
 }
 function setCredit(key) {
   const a = document.createElement('a');
@@ -105,7 +105,6 @@ function showScene(key, play) {
   mainVideo.loop = afterSchool;
   mainVideo.src = sources[selected];
   document.querySelector('.backdrop').src = afterSchool ? './after-school-poster.jpg' : './submerged-poster.jpg';
-  sound.hidden = !afterSchool;
   if (play) {
     void playScene(current);
   }
@@ -125,7 +124,33 @@ motion.addEventListener('click', () => {
     video.pause();
   }
 });
-sound.addEventListener('click', () => { video.muted = !video.muted; });
+let musicEnabled = false;
+let musicRequest = 0;
+function renderMusicButton() {
+  music.setAttribute('aria-pressed', String(musicEnabled));
+  music.textContent = musicEnabled ? 'Music: On' : 'Music: Off';
+}
+music.addEventListener('click', async () => {
+  const current = ++musicRequest;
+  musicEnabled = !musicEnabled;
+  renderMusicButton();
+  if (!musicEnabled) {
+    soundtrack.pause();
+    return;
+  }
+  if (!soundtrack.hasAttribute('src')) {
+    soundtrack.src = './color-your-night.m4a';
+    soundtrack.volume = 0.65;
+  }
+  try {
+    await soundtrack.play();
+  } catch {
+    if (current !== musicRequest) return;
+    musicEnabled = false;
+    renderMusicButton();
+    note('Music couldn’t start. Select Music to try again.');
+  }
+});
 fit.addEventListener('click', () => {
   const enabled = stage.classList.toggle('is-fit');
   fit.setAttribute('aria-pressed', String(enabled));
@@ -147,7 +172,7 @@ if (document.fullscreenEnabled && stage.requestFullscreen) {
   });
 }
 for (const player of [mainVideo, submergedVideo]) {
-  for (const event of ['play', 'pause', 'volumechange']) {
+  for (const event of ['play', 'pause']) {
     player.addEventListener(event, () => { if (player === video) updateControls(); });
   }
   player.addEventListener('error', () => {
