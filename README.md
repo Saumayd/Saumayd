@@ -1,10 +1,8 @@
-![Makoto Yuki beneath a blue moon in the Dark Hour](./profile/makoto-midnight.svg)
+[![Makoto Yuki beneath a blue moon in the Dark Hour](./profile/makoto-midnight.svg)](https://saumayd.github.io/Saumayd/)
 
-<p>
-<a href="#projects"><img width="32%" alt="Projects" src="./profile/menu-projects.svg"></a>
-<a href="#status"><img width="32%" alt="Status: GitHub stats" src="./profile/menu-status.svg"></a>
-<a href="#activity"><img width="32%" alt="Activity: contribution history" src="./profile/menu-activity.svg"></a>
-</p>
+[![Enter Dark Hour: open the interactive scene menu](./profile/menu-enter.svg)](https://saumayd.github.io/Saumayd/)
+
+[01 Projects](#projects) · [02 Status](#status) · [03 Activity](#activity)
 
 ## Projects
 
