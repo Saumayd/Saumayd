@@ -1,4 +1,9 @@
-[![Makoto Yuki beneath a blue moon in the Dark Hour](./profile/makoto-midnight.svg)](https://saumayd.github.io/Saumayd/)
+<a href="https://saumayd.github.io/Saumayd/?scene=after-school&amp;view=wallpaper">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./profile/after-school-header.jpg">
+    <img src="./profile/after-school-header.webp" alt="After School: Makoto and Aigis riding a train at sunset. Open the full-page wallpaper.">
+  </picture>
+</a>
 
 [![Enter Dark Hour: open the interactive scene menu](./profile/menu-enter.svg)](https://saumayd.github.io/Saumayd/)
 
@@ -28,4 +33,4 @@
 
 </details>
 
-<sub>Unofficial Persona 3 fan artwork.</sub>
+<sub>Unofficial Persona 3 fan profile. After School animation by <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3380824007">CatchallVirus</a>.</sub>
