@@ -1,9 +1,13 @@
 'use strict';
 
 const sources = {
-  dive: 'https://p3re.jp/en/resources/img/top/fv_movie1_bef3ec38c6b4ba869207fc85cf95bc78.mp4',
-  loop: 'https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4',
+  dive: './dive-720p.mp4',
+  loop: './submerged-720p.mp4',
   workshop: './after-school.mp4'
+};
+const originals = {
+  dive: 'https://p3re.jp/en/resources/img/top/fv_movie1_bef3ec38c6b4ba869207fc85cf95bc78.mp4',
+  loop: 'https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4'
 };
 const workshop = 'https://steamcommunity.com/sharedfiles/filedetails/?id=3380824007';
 const buttons = [...document.querySelectorAll('.scene')];
@@ -43,10 +47,10 @@ function setCredit(key) {
     original.textContent = 'Original video';
     credit.replaceChildren('Animated art by ', a, ' · ', original);
   } else {
-    a.href = sources.dive;
+    a.href = originals.dive;
     a.textContent = 'Dive';
     const loop = document.createElement('a');
-    loop.href = sources.loop;
+    loop.href = originals.loop;
     loop.textContent = 'Submerged';
     credit.replaceChildren('ATLUS · ', a, ' → ', loop);
   }
@@ -100,10 +104,9 @@ function showScene(key, play) {
   mainVideo.muted = true;
   mainVideo.loop = afterSchool;
   mainVideo.src = sources[selected];
-  document.querySelector('.backdrop').src = afterSchool ? './after-school-poster.jpg' : './dark-hour-cover.svg';
+  document.querySelector('.backdrop').src = afterSchool ? './after-school-poster.jpg' : './submerged-poster.jpg';
   sound.hidden = !afterSchool;
   if (play) {
-    if (!afterSchool) prepareLoop();
     void playScene(current);
   }
   updateControls();
@@ -117,7 +120,6 @@ function wallpaper(enabled) {
 for (const button of buttons) button.addEventListener('click', () => showScene(button.dataset.scene, true));
 motion.addEventListener('click', () => {
   if (video.paused) {
-    if (selected === 'dive') prepareLoop();
     void playScene(request);
   } else {
     video.pause();
@@ -152,6 +154,9 @@ for (const player of [mainVideo, submergedVideo]) {
     if (player === video) note('The clip is unavailable here. Open the source from the scene menu.');
   });
 }
+mainVideo.addEventListener('playing', () => {
+  if (selected === 'dive' && video === mainVideo) prepareLoop();
+});
 mainVideo.addEventListener('ended', () => {
   if (selected !== 'dive' || video !== mainVideo) return;
   prepareLoop();
