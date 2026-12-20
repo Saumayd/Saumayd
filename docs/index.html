@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06132d">
 <title>Dark Hour / Profile Menu</title>
-<link rel="stylesheet" href="screen.css?v=wallpaper">
-<script src="menu.js?v=wallpaper" defer></script>
+<link rel="stylesheet" href="screen.css?v=depth">
+<script src="menu.js?v=depth" defer></script>
 </head>
 <body>
 <a class="skip" href="#interface">Skip to menu</a>
@@ -17,7 +17,8 @@
     <img class="backdrop" src="dark-hour-cover.svg" alt="" width="1100" height="400">
     <video id="scene-video" muted playsinline preload="none" aria-label="Persona 3 Reload background scene" hidden></video>
 
-    <div class="scene-tag" id="scene-tag">02 / SUBMERGED</div>
+    <video id="submerged-video" muted playsinline loop preload="none" aria-label="Persona 3 Reload submerged loop" hidden></video>
+    <div class="scene-tag" id="scene-tag">01 / DIVE</div>
 
     <p class="media-note" id="media-note" role="status" hidden></p>
   </div>
@@ -27,9 +28,8 @@
     <h1>DARK <br>HOUR<span>.</span></h1>
     <p class="deck-label">SELECT SCENE</p>
     <div class="scene-controls" role="group" aria-label="Scene selection">
-      <button type="button" class="scene" data-scene="dive" aria-pressed="false"><small>01</small><b>DIVE</b><span aria-hidden="true">↘</span></button>
-      <button type="button" class="scene" data-scene="loop" aria-pressed="true"><small>02</small><b>SUBMERGED</b><span aria-hidden="true">↻</span></button>
-      <button type="button" class="scene" data-scene="workshop" aria-pressed="false"><small>03</small><b>AFTER SCHOOL</b><span aria-hidden="true">▶</span></button>
+      <button type="button" class="scene" data-scene="dive" aria-pressed="true"><small>01</small><b>DIVE / SUBMERGED</b><span aria-hidden="true">↘</span></button>
+      <button type="button" class="scene" data-scene="workshop" aria-pressed="false"><small>02</small><b>AFTER SCHOOL</b><span aria-hidden="true">▶</span></button>
     </div>
     <p id="scene-credit" class="credit">Official motion from <a href="https://p3re.jp/en/">ATLUS</a>.</p>
   </div>
@@ -41,7 +41,7 @@
     <button type="button" class="motion" id="fullscreen" hidden>Full screen</button>
   </div>
 </section>
-<section class="terminal" aria-label="Profile directory">
+<section class="terminal" id="directory" aria-label="Profile directory">
   <nav class="tabs" aria-label="Profile sections">
     <button type="button" aria-controls="projects" aria-pressed="true"><span>01</span> PROJECTS</button>
     <button type="button" aria-controls="status" aria-pressed="false"><span>02</span> STATUS</button>
@@ -53,6 +53,10 @@
     <a href="https://github.com/Saumayd/Travety"><small>03 / WEB</small><strong>Travety</strong><span>Delhi NCR group and metro planner ↗</span></a>
   </div>
   <div class="panel stats" id="status" hidden>
+    <figure class="activity-depth">
+      <img alt="Isometric 3D contribution calendar; each column is a day, and taller columns indicate more contributions visible on GitHub." src="https://raw.githubusercontent.com/Saumayd/Saumayd/main/profile/activity-3d.svg">
+      <figcaption><a href="https://github.com/Saumayd?tab=overview">See the original GitHub contribution calendar ↗</a></figcaption>
+    </figure>
     <img width="324" height="195" alt="GitHub activity totals" src="https://raw.githubusercontent.com/Saumayd/Saumayd/main/profile/activity.svg">
     <img width="300" height="165" alt="Language volume across public repositories" src="https://raw.githubusercontent.com/Saumayd/Saumayd/main/profile/languages.svg">
   </div>

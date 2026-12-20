@@ -19,6 +19,8 @@
 
 ## Status
 
+[![3D GitHub contributions: taller columns show more contributions visible on a day](./profile/activity-3d.svg)](https://saumayd.github.io/Saumayd/?panel=status)
+
 ![GitHub activity: stars, commits, pull requests, and issues](./profile/activity.svg) ![Most-used languages by code volume in public repositories](./profile/languages.svg)
 
 ## Activity

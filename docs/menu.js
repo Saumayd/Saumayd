@@ -1,16 +1,17 @@
 'use strict';
+
 const sources = {
   dive: 'https://p3re.jp/en/resources/img/top/fv_movie1_bef3ec38c6b4ba869207fc85cf95bc78.mp4',
   loop: 'https://p3re.jp/en/resources/img/top/fv_movie2_1aaf21a0de60678450744da0dbaf9ef4.mp4',
   workshop: './after-school.mp4'
 };
-const labels = { dive: '01 / DIVE', loop: '02 / SUBMERGED', workshop: '03 / AFTER SCHOOL' };
 const workshop = 'https://steamcommunity.com/sharedfiles/filedetails/?id=3380824007';
 const buttons = [...document.querySelectorAll('.scene')];
 const tabs = [...document.querySelectorAll('.tabs button')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.stage');
-const video = document.getElementById('scene-video');
+const mainVideo = document.getElementById('scene-video');
+const submergedVideo = document.getElementById('submerged-video');
 const motion = document.getElementById('motion');
 const sound = document.getElementById('sound');
 const fit = document.getElementById('fit');
@@ -19,7 +20,8 @@ const fullscreen = document.getElementById('fullscreen');
 const tag = document.getElementById('scene-tag');
 const message = document.getElementById('media-note');
 const credit = document.getElementById('scene-credit');
-let selected = 'loop';
+let video = mainVideo;
+let selected = 'dive';
 let request = 0;
 
 function note(text) {
@@ -28,6 +30,7 @@ function note(text) {
 }
 function updateControls() {
   motion.textContent = video.paused ? 'Play' : 'Pause';
+  motion.setAttribute('aria-controls', video.id);
   sound.textContent = video.muted ? 'Unmute' : 'Mute';
 }
 function setCredit(key) {
@@ -40,41 +43,69 @@ function setCredit(key) {
     original.textContent = 'Original video';
     credit.replaceChildren('Animated art by ', a, ' · ', original);
   } else {
-    a.href = sources[key];
-    a.textContent = 'ATLUS';
-    credit.replaceChildren('Official motion from ', a, '.');
+    a.href = sources.dive;
+    a.textContent = 'Dive';
+    const loop = document.createElement('a');
+    loop.href = sources.loop;
+    loop.textContent = 'Submerged';
+    credit.replaceChildren('ATLUS · ', a, ' → ', loop);
   }
 }
+function resetPlayer(player) {
+  player.pause();
+  player.hidden = true;
+  player.classList.remove("is-pending");
+  player.removeAttribute('src');
+  player.load();
+}
+function prepareLoop() {
+  if (submergedVideo.getAttribute('src') === sources.loop) return;
+  submergedVideo.muted = true;
+  submergedVideo.loop = true;
+  submergedVideo.preload = 'auto';
+  submergedVideo.src = sources.loop;
+  submergedVideo.load();
+}
 async function playScene(current) {
-  video.hidden = false;
+  const active = video;
+  if (active.hidden) active.classList.add("is-pending");
+  active.hidden = false;
   try {
-    if (video.error) video.load();
-    await video.play();
-    if (request === current) note('');
+    if (active.error) active.load();
+    await active.play();
+    if (request !== current || video !== active) return;
+    active.classList.remove("is-pending");
+    if (active === submergedVideo) mainVideo.hidden = true;
+    note('');
   } catch {
-    if (request !== current) return;
-    video.hidden = true;
+    if (request !== current || video !== active) return;
+    if (active.classList.contains("is-pending")) active.hidden = true;
+    active.classList.remove("is-pending");
     note('Playback didn’t start. Try Play or open the source from the scene menu.');
   }
   if (request === current) updateControls();
 }
 function showScene(key, play) {
-  if (!Object.hasOwn(labels, key)) return;
   const current = ++request;
-  selected = key;
-  stage.classList.toggle('is-after-school', key === 'workshop');
-  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.scene === key));
-  tag.textContent = labels[key];
-  setCredit(key);
+  selected = key === 'workshop' ? 'workshop' : 'dive';
+  resetPlayer(mainVideo);
+  resetPlayer(submergedVideo);
+  video = mainVideo;
+  const afterSchool = selected === 'workshop';
+  stage.classList.toggle('is-after-school', afterSchool);
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.scene === selected));
+  tag.textContent = afterSchool ? '02 / AFTER SCHOOL' : '01 / DIVE';
+  setCredit(selected);
   note('');
-  video.pause();
-  video.hidden = !play;
-  video.muted = true;
-  video.loop = key !== 'dive';
-  video.src = sources[key];
-  document.querySelector('.backdrop').src = key === 'workshop' ? './after-school-poster.jpg' : './dark-hour-cover.svg';
-  sound.hidden = key !== 'workshop';
-  if (play) void playScene(current);
+  mainVideo.muted = true;
+  mainVideo.loop = afterSchool;
+  mainVideo.src = sources[selected];
+  document.querySelector('.backdrop').src = afterSchool ? './after-school-poster.jpg' : './dark-hour-cover.svg';
+  sound.hidden = !afterSchool;
+  if (play) {
+    if (!afterSchool) prepareLoop();
+    void playScene(current);
+  }
   updateControls();
 }
 function wallpaper(enabled) {
@@ -85,8 +116,12 @@ function wallpaper(enabled) {
 
 for (const button of buttons) button.addEventListener('click', () => showScene(button.dataset.scene, true));
 motion.addEventListener('click', () => {
-  if (video.paused) void playScene(request);
-  else video.pause();
+  if (video.paused) {
+    if (selected === 'dive') prepareLoop();
+    void playScene(request);
+  } else {
+    video.pause();
+  }
 });
 sound.addEventListener('click', () => { video.muted = !video.muted; });
 fit.addEventListener('click', () => {
@@ -109,22 +144,41 @@ if (document.fullscreenEnabled && stage.requestFullscreen) {
     fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
   });
 }
-for (const event of ['play', 'pause', 'volumechange']) video.addEventListener(event, updateControls);
-video.addEventListener('ended', () => { if (selected === 'dive') showScene('loop', true); });
-video.addEventListener('error', () => {
-  video.hidden = true;
-  note('The clip is unavailable here. Open the source from the scene menu.');
+for (const player of [mainVideo, submergedVideo]) {
+  for (const event of ['play', 'pause', 'volumechange']) {
+    player.addEventListener(event, () => { if (player === video) updateControls(); });
+  }
+  player.addEventListener('error', () => {
+    if (player === video) note('The clip is unavailable here. Open the source from the scene menu.');
+  });
+}
+mainVideo.addEventListener('ended', () => {
+  if (selected !== 'dive' || video !== mainVideo) return;
+  prepareLoop();
+  video = submergedVideo;
+  tag.textContent = '01 / SUBMERGED';
+  updateControls();
+  void playScene(request);
 });
 reduced.addEventListener('change', event => {
-  if (event.matches) { video.pause(); video.hidden = true; }
-});
-for (const tab of tabs) tab.addEventListener('click', () => {
-  for (const item of tabs) {
-    const current = item === tab;
-    item.setAttribute('aria-pressed', String(current));
-    document.getElementById(item.getAttribute('aria-controls')).hidden = !current;
+  if (event.matches) {
+    request++;
+    mainVideo.pause();
+    submergedVideo.pause();
+    mainVideo.hidden = true;
+    submergedVideo.hidden = true;
   }
 });
+
+function selectPanel(id) {
+  for (const item of tabs) {
+    const target = item.getAttribute('aria-controls');
+    const current = target === id;
+    item.setAttribute('aria-pressed', String(current));
+    document.getElementById(target).hidden = !current;
+  }
+}
+for (const tab of tabs) tab.addEventListener('click', () => selectPanel(tab.getAttribute('aria-controls')));
 function addArrows(group) {
   group.forEach((button, i) => button.addEventListener('keydown', event => {
     const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -137,7 +191,12 @@ addArrows(buttons);
 addArrows(tabs);
 const page = new URLSearchParams(location.search);
 wallpaper(page.get('view') === 'wallpaper');
-showScene(page.get('scene') === 'after-school' ? 'workshop' : 'loop', !reduced.matches);
+const requestedPanel = page.get('panel');
+if (['projects', 'status', 'activity'].includes(requestedPanel)) {
+  selectPanel(requestedPanel);
+  document.getElementById('directory').scrollIntoView();
+}
+showScene(page.get('scene') === 'after-school' ? 'workshop' : 'dive', !reduced.matches);
 
 const clock = document.getElementById('local-time');
 const day = document.getElementById('local-day');

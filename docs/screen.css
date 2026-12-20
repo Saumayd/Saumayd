@@ -54,3 +54,7 @@ footer{padding-inline:clamp(14px,4vw,65px)}
 @media(max-width:720px){.hud{top:49px}.hud i{width:12px;height:12px}.hud span{font-size:8px}.stage .menu,.stage .menu > *{transform:none}}
 
 .stage.is-after-school .screen .backdrop,.stage.is-after-school video{object-position:49% center}
+
+.screen video.is-pending{opacity:0}
+
+.activity-depth{flex:0 0 100%;margin:0 0 10px;min-width:0}.stats .activity-depth img{display:block;width:100%;height:auto}.activity-depth figcaption{margin-top:8px;color:var(--soft);font-size:13px}.scene b{overflow-wrap:anywhere}
