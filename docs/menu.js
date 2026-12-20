@@ -100,6 +100,7 @@ function showScene(key, play) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.scene === selected));
   tag.textContent = afterSchool ? '02 / AFTER SCHOOL' : '01 / DIVE';
   setCredit(selected);
+  setMusicTrack(selected);
   note('');
   mainVideo.muted = true;
   mainVideo.loop = afterSchool;
@@ -116,7 +117,7 @@ function wallpaper(enabled) {
   view.setAttribute('aria-pressed', String(enabled));
 }
 
-for (const button of buttons) button.addEventListener('click', () => showScene(button.dataset.scene, true));
+for (const button of buttons) button.addEventListener('click', () => { showScene(button.dataset.scene, true); void startMusic(true); });
 motion.addEventListener('click', () => {
   if (video.paused) {
     void playScene(request);
@@ -124,33 +125,84 @@ motion.addEventListener('click', () => {
     video.pause();
   }
 });
-let musicEnabled = false;
+const MUSIC_PREF = 'dark-hour-music-v2';
+const tracks = {
+  dive: { src: './color-your-night.m4a', label: 'Color Your Night · instrumental' },
+  workshop: { src: './after-school-piano.m4a', label: 'Color Your Night · PianoDao piano cover' }
+};
+let musicEnabled = true;
+try { musicEnabled = localStorage.getItem(MUSIC_PREF) !== 'off'; } catch {}
+let musicState = 'ready';
 let musicRequest = 0;
+let track = null;
+const musicCaption = document.getElementById('music-caption');
+
 function renderMusicButton() {
-  music.setAttribute('aria-pressed', String(musicEnabled));
-  music.textContent = musicEnabled ? 'Music: On' : 'Music: Off';
+  const on = musicEnabled && (musicState === 'playing' || musicState === 'loading');
+  music.setAttribute('aria-pressed', String(on));
+  music.textContent = !musicEnabled ? 'Music: Off'
+    : musicState === 'playing' ? 'Music: On'
+    : musicState === 'loading' ? 'Music: Starting'
+    : 'Play music';
+  music.title = !musicEnabled ? 'Turn music on'
+    : musicState === 'blocked' ? 'Tap or press a key to start music'
+    : track?.label || 'Scene soundtrack';
 }
-music.addEventListener('click', async () => {
-  const current = ++musicRequest;
-  musicEnabled = !musicEnabled;
+function setMusicTrack(scene) {
+  const next = tracks[scene];
+  if (track === next) return;
+  ++musicRequest;
+  soundtrack.pause();
+  soundtrack.removeAttribute('src');
+  soundtrack.load();
+  track = next;
+  musicState = 'ready';
+  soundtrack.setAttribute('aria-label', next.label);
+  musicCaption.textContent = next.label;
   renderMusicButton();
-  if (!musicEnabled) {
-    soundtrack.pause();
-    return;
-  }
-  if (!soundtrack.hasAttribute('src')) {
-    soundtrack.src = './color-your-night.m4a';
+}
+async function startMusic(gesture = false) {
+  if (!musicEnabled || !track || musicState === 'playing' || musicState === 'loading') return;
+  if (!gesture && (musicState === 'blocked' || musicState === 'error')) return;
+  const current = ++musicRequest;
+  musicState = 'loading';
+  renderMusicButton();
+  if (soundtrack.getAttribute('src') !== track.src) {
+    soundtrack.src = track.src;
     soundtrack.volume = 0.65;
   }
   try {
     await soundtrack.play();
-  } catch {
     if (current !== musicRequest) return;
-    musicEnabled = false;
-    renderMusicButton();
-    note('Music couldn’t start. Select Music to try again.');
+    musicState = 'playing';
+  } catch (error) {
+    if (current !== musicRequest) return;
+    musicState = error.name === 'NotAllowedError' ? 'blocked' : 'error';
+    if (musicState === 'error' && gesture) note('Music couldn’t start. Select Play music to try again.');
   }
+  renderMusicButton();
+}
+music.addEventListener('click', () => {
+  if (musicEnabled && (musicState === 'playing' || musicState === 'loading')) {
+    ++musicRequest;
+    musicEnabled = false;
+    soundtrack.pause();
+    musicState = 'ready';
+    try { localStorage.setItem(MUSIC_PREF, 'off'); } catch {}
+    renderMusicButton();
+    return;
+  }
+  musicEnabled = true;
+  try { localStorage.setItem(MUSIC_PREF, 'on'); } catch {}
+  void startMusic(true);
 });
+function unlockMusic(event) {
+  if (!event.isTrusted || music.contains(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (musicState === 'blocked' || musicState === 'ready') void startMusic(true);
+}
+document.addEventListener('click', unlockMusic);
+document.addEventListener('keydown', unlockMusic);
+
 fit.addEventListener('click', () => {
   const enabled = stage.classList.toggle('is-fit');
   fit.setAttribute('aria-pressed', String(enabled));
@@ -172,6 +224,7 @@ if (document.fullscreenEnabled && stage.requestFullscreen) {
   });
 }
 for (const player of [mainVideo, submergedVideo]) {
+  player.addEventListener('playing', () => { if (player === video) void startMusic(); });
   for (const event of ['play', 'pause']) {
     player.addEventListener(event, () => { if (player === video) updateControls(); });
   }
@@ -227,6 +280,7 @@ if (['projects', 'status', 'activity'].includes(requestedPanel)) {
   document.getElementById('directory').scrollIntoView();
 }
 showScene(page.get('scene') === 'after-school' ? 'workshop' : 'dive', !reduced.matches);
+if (reduced.matches) void startMusic();
 
 const clock = document.getElementById('local-time');
 const day = document.getElementById('local-day');
