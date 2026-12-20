@@ -1,8 +1,8 @@
 'use strict';
 
 const sources = {
-  dive: './dive-720p.mp4',
-  loop: './submerged-720p.mp4',
+  dive: './dive-720p.mp4?v=lite',
+  loop: './submerged-720p.mp4?v=lite',
   workshop: './after-school.mp4'
 };
 const originals = {
@@ -154,8 +154,8 @@ for (const player of [mainVideo, submergedVideo]) {
     if (player === video) note('The clip is unavailable here. Open the source from the scene menu.');
   });
 }
-mainVideo.addEventListener('playing', () => {
-  if (selected === 'dive' && video === mainVideo) prepareLoop();
+mainVideo.addEventListener('timeupdate', () => {
+  if (selected === 'dive' && video === mainVideo && mainVideo.currentTime >= 2.25) prepareLoop();
 });
 mainVideo.addEventListener('ended', () => {
   if (selected !== 'dive' || video !== mainVideo) return;
