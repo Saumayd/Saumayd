@@ -1,4 +1,4 @@
-# Hi, I’m Saumay Dagar
+![Saumay Dagar: After Midnight, a Persona 3-inspired banner with floating arcana cards and a lunar clock](./profile/after-midnight.svg)
 
 I build game ports, desktop tools, and web apps.
 
