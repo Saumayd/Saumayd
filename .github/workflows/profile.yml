@@ -33,14 +33,14 @@ jobs:
         uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=Saumayd&show_icons=true&theme=tokyonight&hide_rank=true
+          options: username=Saumayd&show_icons=true&theme=tokyonight&hide_rank=true&custom_title=GitHub%20Activity&disable_animations=true
           path: profile/activity.svg
           fail_on_error: 'true'
       - name: Generate language card
         uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: top-langs
-          options: username=Saumayd&layout=compact&theme=tokyonight
+          options: username=Saumayd&layout=compact&theme=tokyonight&disable_animations=true
           path: profile/languages.svg
           fail_on_error: 'true'
       - name: Generate contribution snake
