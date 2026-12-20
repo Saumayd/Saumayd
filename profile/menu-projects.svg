@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="72" viewBox="0 0 348 72" role="img" aria-labelledby="title">
+<title id="title">PROJECTS</title>
+<defs><linearGradient id="fill"><stop stop-color="#10275a"/><stop offset="1" stop-color="#07142d"/></linearGradient><linearGradient id="strip"><stop stop-color="#72e6ff"/><stop offset="1" stop-color="#3579e8"/></linearGradient></defs>
+<path d="M0 0H348l-22 72H0z" fill="#030c20"/>
+<path d="M0 0h348l-22 72H0z" fill="url(#fill)"/>
+<path d="M1 1h346l-22 70H1z" fill="none" stroke="#325f9d"/>
+<path d="M0 0h8v72H0z" fill="url(#strip)"/>
+<path d="M22 8h50L56 64H22z" fill="#173d7b"/>
+<g transform="translate(25 19)" fill="none" stroke="#a5e7ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M16 1 29 9v15l-13 8L3 24V9zm0 0v16l13 7M3 9l13 8 13-8M3 24l13-7v15"/></g>
+<text x="83" y="42" fill="#effaff" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="1.1">PROJECTS</text>
+<text x="264" y="23" fill="#a9c7ee" font-family="Consolas,monospace" font-size="13" font-weight="700" letter-spacing="1">/01</text>
+<path d="M287 43h20m-7-7 7 7-7 7" fill="none" stroke="#80dcff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M83 53h139" stroke="#509aff" opacity=".6"/>
+</svg>
